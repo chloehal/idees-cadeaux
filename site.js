@@ -91,6 +91,7 @@ function afficher() {
       }
       const visuel = document.createElement("div");
       visuel.className = cadeau.auteur ? "visuel visuel-livre" : "visuel visuel-cadeau";
+      if (cadeau.moodboard) visuel.classList.add("visuel-moodboard");
       const titreVisuel = document.createElement("span");
       titreVisuel.textContent = cadeau.nom;
       titreVisuel.setAttribute("aria-hidden", "true");
@@ -107,8 +108,14 @@ function afficher() {
         visuel.append(image);
       }
       carte.prepend(visuel);
-      const texteNote = cadeau.note || (cadeau.moodboardAttendu && !cadeau.moodboard
-        ? "Photo d’inspiration · moodboard à venir" : "");
+      if (cadeau.moodboard) {
+        const lienMoodboard = document.createElement("a");
+        lienMoodboard.href = cadeau.moodboard;
+        lienMoodboard.textContent = "Voir le moodboard en grand";
+        lienMoodboard.setAttribute("aria-label", `Voir le moodboard « ${cadeau.nom} » en grand`);
+        carte.append(lienMoodboard);
+      }
+      const texteNote = cadeau.note;
       if (texteNote) {
         const note = document.createElement("small");
         note.textContent = texteNote;
