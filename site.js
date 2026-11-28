@@ -32,30 +32,27 @@ async function actualiserReservations() {
     : Object.keys(lireMesReservations()));
 }
 
-async function modifierReservation(id, annuler) {
+async function reserverCadeau(id) {
   if (enCours) return;
   enCours = true;
   afficher();
   try {
     const mesReservations = lireMesReservations();
-    if (!annuler && !mesReservations[id]) {
-      mesReservations[id] = crypto.randomUUID();
+    const jeton = mesReservations[id] || crypto.randomUUID();
+    if (modePartage) {
+      const confirme = await appelerReservation("reserver_cadeau", { p_cadeau: id, p_jeton: jeton });
+      reserves.add(id);
+      etatReservations.textContent = confirme
+        ? "Cadeau réservé. Il a été retiré de la liste."
+        : "Ce cadeau vient d’être réservé.";
+    } else {
+      mesReservations[id] = jeton;
       localStorage.setItem(cleLocale, JSON.stringify(mesReservations));
+      reserves.add(id);
+      etatReservations.textContent = "Cadeau réservé. Il a été retiré de la liste.";
     }
-    const reussi = !modePartage || await appelerReservation(
-      annuler ? "annuler_cadeau" : "reserver_cadeau",
-      { p_cadeau: id, p_jeton: mesReservations[id] }
-    );
-    if (annuler || !reussi) {
-      delete mesReservations[id];
-      localStorage.setItem(cleLocale, JSON.stringify(mesReservations));
-    }
-    await actualiserReservations();
-    etatReservations.textContent = reussi
-      ? (annuler ? "Réservation annulée." : "Cadeau réservé.")
-      : (annuler ? "Cette réservation a déjà changé." : "Ce cadeau est déjà réservé.");
   } catch {
-    etatReservations.textContent = "Impossible de confirmer la modification. Réessaie dans un instant.";
+    etatReservations.textContent = "Impossible de confirmer la réservation. Réessaie dans un instant.";
   } finally {
     enCours = false;
     afficher();
@@ -69,14 +66,8 @@ for (const categorie of categories) {
 }
 
 function afficher() {
-  let mesReservations = {};
-  try {
-    mesReservations = lireMesReservations();
-  } catch {
-    etatReservations.textContent = "Le stockage du navigateur est indisponible.";
-  }
   const cartes = cadeaux
-    .filter(cadeau => !filtre.value || cadeau.categorie === filtre.value)
+    .filter(cadeau => !reserves?.has(cadeau.id) && (!filtre.value || cadeau.categorie === filtre.value))
     .map((cadeau, index) => {
       const carte = document.createElement("li");
       const categorie = document.createElement("small");
@@ -94,16 +85,28 @@ function afficher() {
       if (cadeau.moodboard) visuel.classList.add("visuel-moodboard");
       const titreVisuel = document.createElement("span");
       titreVisuel.textContent = cadeau.nom;
+      if (cadeau.auteur) {
+        const auteurVisuel = document.createElement("small");
+        auteurVisuel.textContent = cadeau.auteur;
+        titreVisuel.prepend(auteurVisuel);
+      }
       titreVisuel.setAttribute("aria-hidden", "true");
       visuel.append(titreVisuel);
       const source = cadeau.moodboard || cadeau.image;
       if (source) {
         const image = document.createElement("img");
         image.alt = cadeau.moodboard ? `Moodboard pour « ${cadeau.nom} »` : "";
-        image.loading = index < 3 ? "eager" : "lazy";
+        image.loading = index < 8 ? "eager" : "lazy";
         image.decoding = "async";
         image.referrerPolicy = "no-referrer";
-        image.addEventListener("error", () => image.remove(), { once: true });
+        const alternatives = cadeau.moodboard
+          ? [cadeau.image].filter(Boolean)
+          : [...(cadeau.imagesAlternatives || [])];
+        image.addEventListener("error", () => {
+          const alternative = alternatives.shift();
+          if (alternative) image.src = alternative;
+          else image.remove();
+        });
         image.src = source;
         visuel.append(image);
       }
@@ -135,16 +138,12 @@ function afficher() {
       }
       const reservation = document.createElement("div");
       reservation.className = "reservation";
-      if (reserves?.has(cadeau.id)) {
-        reservation.textContent = mesReservations[cadeau.id] ? "Je l’offre" : "Déjà réservé";
-      }
-      if (reserves && (!reserves.has(cadeau.id) || mesReservations[cadeau.id])) {
-        const annuler = reserves.has(cadeau.id);
+      if (reserves) {
         const bouton = document.createElement("button");
         bouton.type = "button";
-        bouton.textContent = annuler ? "Annuler ma réservation" : "Offrir un cadeau";
+        bouton.textContent = "Offrir un cadeau";
         bouton.disabled = enCours;
-        bouton.addEventListener("click", () => modifierReservation(cadeau.id, annuler));
+        bouton.addEventListener("click", () => reserverCadeau(cadeau.id));
         reservation.append(bouton);
       }
       carte.append(reservation);

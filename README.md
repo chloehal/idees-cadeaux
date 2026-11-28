@@ -10,6 +10,6 @@ Modifie `cadeaux.js` pour ajouter des cadeaux. Donne à chaque cadeau un identif
    (`sb_publishable_…`).
 3. Publie le dossier sur GitHub Pages.
 
-En mode essai, les réservations restent dans le navigateur. En mode partagé, les
-visiteurs voient les cadeaux réservés. La personne qui réserve peut annuler depuis
-le même navigateur tant que ses données de site sont conservées.
+En mode essai, une réservation retire le cadeau de la liste dans ce navigateur.
+En mode partagé, le cadeau disparaît de la liste pour tous les visiteurs à
+l’ouverture de la page ou quand ils reviennent dessus.

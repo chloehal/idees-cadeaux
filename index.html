@@ -5,56 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Une liste d’idées cadeaux à partager.">
 <title>Mes idées cadeaux</title>
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #fffaf5; color: #29201d; font: 1rem/1.5 system-ui, sans-serif; }
-  main { margin-inline: auto; width: min(92%, 55rem); padding-block: 2rem 4rem; }
-  header { background: #392245; color: #fff8ee; border-radius: 1.5rem; padding: clamp(1.5rem, 6vw, 4rem); }
-  h1 { font: 500 clamp(2.6rem, 8vw, 5rem)/1 Georgia, serif; margin: 0 0 1rem; }
-  p { margin-block: .5rem 1rem; }
-  button, select, input { font: inherit; border-radius: .65rem; padding: .65rem .9rem; }
-  button { background: #ffd9ae; color: #29201d; border: 1px solid transparent; cursor: pointer; }
-  select, input { color: inherit; background: #fff; border: 1px solid #a48e9b; max-width: 100%; }
-  label { display: block; margin: 1.5rem 0 .35rem; }
-  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
-  li { background: white; border: 1px solid #e3d6da; border-top: .3rem solid #ad6382; border-radius: .9rem; padding: 1.2rem; overflow-wrap: anywhere; }
-  h2 { font: 1.5rem/1.2 Georgia, serif; margin-block: .5rem; }
-  .visuel {
-    position: relative; display: grid; place-items: center; overflow: hidden;
-    text-align: center; padding: 1rem; margin: -1.2rem -1.2rem 1rem;
-    border-radius: .55rem .55rem 0 0; aspect-ratio: 4 / 3;
-    background: #e9dce9; color: #392245; font: 1.3rem/1.2 Georgia, serif;
-  }
-  .visuel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: inherit; }
-  .visuel-moodboard img { object-fit: contain; }
-  .visuel-livre { background: #f2e9f2; }
-  .visuel-livre img { object-fit: contain; padding: .6rem; }
-  li:nth-child(3n + 2) .visuel-livre { background: #f2e7dc; }
-  li:nth-child(3n + 3) .visuel-livre { background: #e5ede5; }
-  .reservation { margin-top: 1rem; }
-  .reservation button { display: block; margin-top: .5rem; }
-  button:disabled { cursor: wait; opacity: .65; }
-  small, a { color: #753954; }
-  #partage { margin: .5rem 0 0; }
-</style>
+<link rel="stylesheet" href="style.css">
 <script defer src="cadeaux.js"></script>
 <script defer src="configuration.js"></script>
 <script defer src="site.js"></script>
 </head>
 <body>
 <main>
-  <header>
-    <h1>Mes idées cadeaux</h1>
-    <p>Des idées pour celles et ceux qui cherchent quoi m’offrir.</p>
+  <header class="hero">
+    <div class="hero-copy">
+    <h1>Mes idées<br>cadeaux.</h1>
+    <p>Livres, petits plaisirs et idées de grand cadeau.</p>
     <button id="copier" type="button">Copier le lien</button>
     <p id="partage" role="status"></p>
     <input id="adresse" aria-label="Lien de la liste" readonly hidden>
+    </div>
+    <div class="hero-images">
+      <a href="images/moodboard-bandanas.jpeg"><img src="images/moodboard-bandanas.jpeg" alt="Moodboard Bandanas et bandeaux"></a>
+      <a href="images/moodboard-bougies.jpeg"><img src="images/moodboard-bougies.jpeg" alt="Moodboard Bougies"></a>
+      <a href="https://glacage.be/bon-cadeau/"><img src="https://img.static-rmg.be/a/view/q75/w962/h503/5952670/glacage-png.png" alt="Atelier de peinture sur céramique chez Glaçage" referrerpolicy="no-referrer"></a>
+    </div>
   </header>
-  <label for="categorie">Catégorie</label>
-  <select id="categorie"><option value="">Toutes les catégories</option></select>
+  <div class="bar">
+  <div><label for="categorie">Catégorie</label>
+  <select id="categorie"><option value="">Toutes les catégories</option></select></div>
+  <a href="https://reading.chlohal.com/#/wishlist">Ma wishlist de livres</a>
+  </div>
   <p id="mode-local" hidden>Mode essai · les réservations sont enregistrées dans ce navigateur.</p>
   <p id="etat-reservations" role="status"></p>
-  <p><a href="https://reading.chlohal.com/#/wishlist">Voir ma wishlist de livres</a></p>
   <ul id="liste"></ul>
   <p id="vide" hidden>Aucune idée cadeau pour le moment.</p>
 </main>
