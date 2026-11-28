@@ -1,0 +1,4 @@
+const reservations = {
+  url: "",
+  clePublique: ""
+};
