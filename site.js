@@ -92,23 +92,34 @@ function afficher() {
       }
       titreVisuel.setAttribute("aria-hidden", "true");
       visuel.append(titreVisuel);
-      const source = cadeau.moodboard || cadeau.image;
-      if (source) {
+      const illustrationLivre = "images/livre-sans-couverture.jpg";
+      const sources = [
+        cadeau.moodboard,
+        cadeau.image,
+        ...(cadeau.imagesAlternatives || []),
+        cadeau.auteur && illustrationLivre
+      ].filter(Boolean);
+      if (sources.length) {
         const image = document.createElement("img");
         image.alt = cadeau.moodboard ? `Moodboard pour « ${cadeau.nom} »` : "";
         image.loading = index < 8 ? "eager" : "lazy";
         image.decoding = "async";
         image.referrerPolicy = "no-referrer";
-        const alternatives = cadeau.moodboard
-          ? [cadeau.image].filter(Boolean)
-          : [...(cadeau.imagesAlternatives || [])];
-        image.addEventListener("error", () => {
-          const alternative = alternatives.shift();
-          if (alternative) image.src = alternative;
-          else image.remove();
-        });
-        image.src = source;
+        function chargerImage() {
+          const source = sources.shift();
+          if (!source) {
+            image.remove();
+            return;
+          }
+          if (source === illustrationLivre) {
+            visuel.classList.add("visuel-livre-generique");
+            image.alt = "Photo d’illustration, couverture indisponible";
+          }
+          image.src = source;
+        }
+        image.addEventListener("error", chargerImage);
         visuel.append(image);
+        chargerImage();
       }
       carte.prepend(visuel);
       if (cadeau.moodboard) {
