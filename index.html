@@ -19,13 +19,12 @@
     <input id="adresse" aria-label="Lien de la liste" readonly hidden>
   </header>
   <div class="bar">
-  <div><label for="categorie">Catégorie</label>
-  <select id="categorie"><option value="">Toutes les catégories</option></select></div>
-  <a href="https://reading.chlohal.com/#/wishlist">Ma wishlist de livres</a>
+    <nav id="filtres" aria-label="Catégories"></nav>
+    <a href="https://reading.chlohal.com/#/wishlist">Ma wishlist de livres</a>
   </div>
   <p id="mode-local" hidden>Les réservations sont enregistrées sur cet appareil.</p>
   <p id="etat-reservations" role="status"></p>
-  <ul id="liste"></ul>
+  <div id="liste"></div>
   <p id="vide" hidden>Aucune idée cadeau pour le moment.</p>
 </main>
 </body>
