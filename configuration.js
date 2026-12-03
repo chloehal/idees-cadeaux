@@ -1,4 +1,0 @@
-const reservations = {
-  url: "",
-  clePublique: ""
-};

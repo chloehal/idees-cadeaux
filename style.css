@@ -22,7 +22,7 @@ button:disabled { cursor: wait; opacity: .65; }
 h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.05; letter-spacing: -.04em; }
 #copier:hover { background: var(--surface); }
 #partage { flex-basis: 100%; margin: 0; }
-#partage:empty, #etat-reservations:empty { display: none; }
+#partage:empty { display: none; }
 
 /* Filtres */
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin: 1.25rem 0 .5rem; }
@@ -31,8 +31,6 @@ h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.05; letter
 #filtres button:hover { border-color: var(--ink); }
 #filtres button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 #filtres span { opacity: .6; font-variant-numeric: tabular-nums; }
-#mode-local, #etat-reservations { margin: .5rem 0 0; color: var(--muted); font-size: .875rem; }
-#etat-reservations { color: var(--ink); }
 
 /* Rayons */
 .rayon { margin-top: 2.75rem; }
@@ -70,17 +68,11 @@ a.visuel:hover img { transform: scale(1.03); }
 .visuel-livre-generique .remplacement { display: grid; inset: 18% 16%; background: #fff; box-shadow: 0 .3rem .8rem rgb(0 0 0 / .18); }
 .visuel-livre-generique .remplacement strong { font-size: .95rem; }
 
-/* Réservation */
-.reservation { margin-top: auto; padding-top: .9rem; }
-.reservation:empty { display: none; }
-.reservation > button:not(.bouton-annuler) { width: 100%; border-color: var(--ink); background: transparent; transition: background .15s, color .15s; }
-.reservation > button:not(.bouton-annuler):hover:not(:disabled) { background: var(--ink); color: #fff; }
-.statut-reserve { margin: 0; font-weight: 600; font-size: .9rem; }
-.statut-reserve::before { content: "✓ "; }
-.bouton-annuler { display: block; margin-top: .25rem; padding: 0; text-align: left; border: 0; background: none; color: var(--muted); font-size: .85rem; text-decoration: underline; text-underline-offset: .18em; }
-.pastille { position: absolute; top: .6rem; left: .6rem; padding: .2rem .55rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: .75rem; font-weight: 600; }
-.reserve .visuel img { opacity: .4; filter: grayscale(.6); }
-.reserve .infos h3 { color: var(--muted); }
+/* Lien vers le cadeau */
+.action { display: block; margin-top: auto; padding: .5rem .8rem; border: 1px solid var(--ink); border-radius: var(--rayon); text-align: center; text-decoration: none; transition: background .15s, color .15s; }
+.infos + .action { margin-top: auto; }
+.carte .infos { margin-bottom: .9rem; }
+.action:hover { background: var(--ink); color: #fff; }
 
 @media (max-width: 640px) {
   main { padding-top: 1.5rem; }
@@ -89,6 +81,6 @@ a.visuel:hover img { transform: scale(1.03); }
   .rayon-livres .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .visuel-livre { padding: .75rem .75rem 0; }
   .visuel-livre img { inset: .75rem .75rem 0; width: calc(100% - 1.5rem); height: calc(100% - .75rem); }
-  .reservation > button:not(.bouton-annuler) { padding: .45rem .5rem; font-size: .9rem; }
+  .action { padding: .45rem .5rem; font-size: .9rem; }
 }
 @media (max-width: 340px) { .grille, .rayon-livres .grille { grid-template-columns: 1fr; } }
