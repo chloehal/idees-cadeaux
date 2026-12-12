@@ -26,5 +26,4 @@ const cadeaux = [
   {"id": "livre-morcelee", "nom": "Morcelée", "categorie": "Livres · petits cadeaux", "auteur": "Kerstin Hall", "image": "images/couvertures/livre-morcelee.jpg", "prix": "9,20 €", "note": "Poche · PAL · trad. Yannis Urano"},
   {"id": "livre-nous-autres", "nom": "Nous", "categorie": "Livres · petits cadeaux", "auteur": "Ievgueni Zamiatine", "image": "images/couvertures/livre-nous-autres.jpg", "prix": "8,20 €", "note": "Poche · Babel · aussi paru sous le titre « Nous autres »"},
   {"id": "livre-projet-derniere-chance", "nom": "Projet Dernière Chance", "categorie": "Livres · petits cadeaux", "auteur": "Andy Weir", "image": "images/couvertures/livre-projet-derniere-chance.jpg", "prix": "9,95 €", "note": "Poche · Bragelonne"},
-  {"id": "livre-station-eleven", "nom": "Station Eleven", "categorie": "Livres · petits cadeaux", "auteur": "Emily St. John Mandel", "image": "images/couvertures/livre-station-eleven.jpg", "prix": "9,90 €", "note": "Poche · Le Livre de Poche"}
 ];
